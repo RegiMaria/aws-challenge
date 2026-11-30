@@ -167,3 +167,4 @@ Melhores Práticas de Proteção de Dados Serverless (Resumo)
 - Use permissões e roles do IAM com escopo restrito (narrowly scoped) para proteger o acesso às funções Lambda e demais serviços.
 - Crie funções Lambda menores com responsabilidades específicas e não compartilhe IAM Roles entre funções.
 - Para passar dados a uma função Lambda, utilize variáveis de ambiente, AWS Systems Manager Parameter Store ou AWS Secrets Manager.
+- Não envie, registre em log ou armazene dados sensíveis não criptografados (seja no path HTTP, query string ou saída padrão do Lambda). Criptografe o que você escreve.
