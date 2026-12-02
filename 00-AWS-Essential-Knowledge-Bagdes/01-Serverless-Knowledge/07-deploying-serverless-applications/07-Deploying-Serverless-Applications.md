@@ -16,3 +16,9 @@ simples quanto uma chamada de API atualizando o código de uma função Lambda.
   │  Código  │ ──► │  Chamada API   │ ──► │ AWS Lambda / Gerenciado │ (Atualização atômica/gerenciada)
   └──────────┘     └────────────────┘     └─────────────────────────┘
 ```
+**Pilares de um Bom Deployment Serverless:**
+
+- Auditoria e Monitoramento: Usar AWS CloudTrail 
+para registrar alterações de estado e Amazon 
+CloudWatch para acompanhar métricas automáticas 
+(requisições, duração e erros).
