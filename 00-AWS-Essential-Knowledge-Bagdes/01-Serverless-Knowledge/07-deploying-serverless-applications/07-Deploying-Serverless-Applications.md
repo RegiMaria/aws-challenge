@@ -1,0 +1,18 @@
+## 1. Gerenciando Deployments: Serverfull vs. Serverless
+
+Em arquiteturas tradicionais (Serverfull), implantar uma atualização significa enviar o novo código
+para cada instância EC2, contêiner ou servidor físico atrás de um Load Balancer.
+No mundo Serverless, não existem servidores para gerenciar - um deploy pode ser tão 
+simples quanto uma chamada de API atualizando o código de uma função Lambda.
+
+```
+[ ARQUITETURA SERVERFULL ]
+  ┌──────────┐     ┌────────────────┐     ┌─────────────────────────┐
+  │  Código  │ ──► │ Load Balancer  │ ──► │ EC2 / Containers / VMs  │ (Atualiza cada servidor)
+  └──────────┘     └────────────────┘     └─────────────────────────┘
+
+  [ ARQUITETURA SERVERLESS ]
+  ┌──────────┐     ┌────────────────┐     ┌─────────────────────────┐
+  │  Código  │ ──► │  Chamada API   │ ──► │ AWS Lambda / Gerenciado │ (Atualização atômica/gerenciada)
+  └──────────┘     └────────────────┘     └─────────────────────────┘
+```
