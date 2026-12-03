@@ -22,3 +22,7 @@ simples quanto uma chamada de API atualizando o código de uma função Lambda.
 para registrar alterações de estado e Amazon 
 CloudWatch para acompanhar métricas automáticas 
 (requisições, duração e erros).
+
+- Rollback Rápido: Capacidade de interromper ou reverter automaticamente um deploy
+defeituoso caso um alarme seja disparado.
+
