@@ -28,3 +28,24 @@ defeituoso caso um alarme seja disparado.
 
 - Automação (CI/CD): Eliminar edições manuais no console em produção, garantindo processos repetíveis e
 testados entre os ambientes de Dev, Staging e Prod.
+
+## 2. A Jornada do Desenvolvedor & AWS SAM
+
+Editar funções diretamente no console da AWS serve apenas para experimentos iniciais. 
+Para produção, utiliza-se Infraestrutura como Código (IaC) com o AWS Serverless Application Model (AWS SAM) — 
+um framework open-source que estende o AWS CloudFormation usando sintaxe simplificada (shorthand).
+```
+┌───────────────────┐     ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────────┐
+ │  1. Template SAM  │ ──► │ 2. Teste Local   │ ──► │ 3. Empacotar     │ ──► │ 4. Implantar         │
+ │  (template.yaml)  │     │ (sam local ...)  │     │ (sam package)    │     │ (sam deploy)         │
+ └───────────────────┘     └──────────────────┘     └────────┬─────────┘     └──────────┬───────────┘
+                                                             ▼                          ▼
+                                                    [ Bucket Amazon S3 ]       [ Stack CloudFormation ]
+
+
+
+```
+
+
+
+
