@@ -49,4 +49,4 @@ um framework open-source que estende o AWS CloudFormation usando sintaxe simplif
 1. SAM Template (template.yaml): Exige a diretiva Transform: AWS::Serverless-2016-10-31 no topo para expandir recursos
 como AWS::Serverless::Function, AWS::Serverless::Api e AWS::Serverless::SimpleTable. Se houver erro no deploy, o CloudFormation executa rollback automático
 
-
+2.SAM CLI: Permite emular o ambiente do Lambda localmente para executar testes unitários, depurar e invocar funções antes de subir para a nuvem.
