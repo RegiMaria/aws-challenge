@@ -26,3 +26,5 @@ CloudWatch para acompanhar métricas automáticas
 - Rollback Rápido: Capacidade de interromper ou reverter automaticamente um deploy
 defeituoso caso um alarme seja disparado.
 
+- Automação (CI/CD): Eliminar edições manuais no console em produção, garantindo processos repetíveis e
+testados entre os ambientes de Dev, Staging e Prod.
