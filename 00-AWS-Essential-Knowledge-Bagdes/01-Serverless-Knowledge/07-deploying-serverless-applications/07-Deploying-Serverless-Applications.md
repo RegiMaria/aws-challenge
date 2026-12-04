@@ -66,3 +66,7 @@ Nunca insira credenciais ou strings de conexão diretamente no código (hardcodi
 | **Hardcoding no Código** | Fixo no pacote | Nenhuma | ❌ **Nunca usar** (risco grave de vazamento no Git). |
 | **Variáveis de Ambiente** | Única função Lambda | Baixíssima | Configurações simples e isoladas por função (suporta KMS). |
 | **AWS Systems Manager Parameter Store** | Compartilhado entre funções/projetos | Pode adicionar latência no *Cold Start* | Gerenciamento centralizado, gratuito, hierárquico (`/dev/`, `/prod/`) e versionado. |
+
+> Dica de Performance (Knowledge Check): Para evitar buscar o parâmetro no Parameter Store a cada invocação,
+> carregue o valor fora do handler (armazenando-o em uma variável global). Assim, as invocações Warm reutilizam o
+> dado em memória sem latência extra.
