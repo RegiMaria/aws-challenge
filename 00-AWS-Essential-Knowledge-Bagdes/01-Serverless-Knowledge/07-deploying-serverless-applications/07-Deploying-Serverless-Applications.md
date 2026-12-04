@@ -53,3 +53,6 @@ como AWS::Serverless::Function, AWS::Serverless::Api e AWS::Serverless::SimpleTa
 
 3.Deploy em Um Comando (sam deploy --guided): Empacota os artefatos, cria/gerencia o bucket S3 automaticamente, 
 exibe o Change Set (prévia do que será criado/alterado) e implanta a pilha no CloudFormation.
+
+4.Serverless Patterns Collection: Repositório oficial (no site e no GitHub) com modelos prontos em 
+SAM e AWS CDK para integrar serviços (ex: ALB + Lambda, Amplify + API Gateway + Cognito).
