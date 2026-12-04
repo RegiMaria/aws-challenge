@@ -50,3 +50,6 @@ um framework open-source que estende o AWS CloudFormation usando sintaxe simplif
 como AWS::Serverless::Function, AWS::Serverless::Api e AWS::Serverless::SimpleTable. Se houver erro no deploy, o CloudFormation executa rollback automático
 
 2.SAM CLI: Permite emular o ambiente do Lambda localmente para executar testes unitários, depurar e invocar funções antes de subir para a nuvem.
+
+3.Deploy em Um Comando (sam deploy --guided): Empacota os artefatos, cria/gerencia o bucket S3 automaticamente, 
+exibe o Change Set (prévia do que será criado/alterado) e implanta a pilha no CloudFormation.
