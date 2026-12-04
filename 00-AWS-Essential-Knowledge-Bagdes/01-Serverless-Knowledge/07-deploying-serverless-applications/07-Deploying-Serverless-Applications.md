@@ -56,3 +56,13 @@ exibe o Change Set (prévia do que será criado/alterado) e implanta a pilha no 
 
 4.Serverless Patterns Collection: Repositório oficial (no site e no GitHub) com modelos prontos em 
 SAM e AWS CDK para integrar serviços (ex: ALB + Lambda, Amplify + API Gateway + Cognito).
+
+## 3. Compartilhando Dados de Configuração (Configuration Data)
+
+Nunca insira credenciais ou strings de conexão diretamente no código (hardcoding). Compare as abordagens recomendadas:
+
+| **Abordagem** | **Escopo** | **Latência** | **Ideal Para** |
+|---|---|---|---|
+| **Hardcoding no Código** | Fixo no pacote | Nenhuma | ❌ **Nunca usar** (risco grave de vazamento no Git). |
+| **Variáveis de Ambiente** | Única função Lambda | Baixíssima | Configurações simples e isoladas por função (suporta KMS). |
+| **AWS Systems Manager Parameter Store** | Compartilhado entre funções/projetos | Pode adicionar latência no *Cold Start* | Gerenciamento centralizado, gratuito, hierárquico (`/dev/`, `/prod/`) e versionado. |
