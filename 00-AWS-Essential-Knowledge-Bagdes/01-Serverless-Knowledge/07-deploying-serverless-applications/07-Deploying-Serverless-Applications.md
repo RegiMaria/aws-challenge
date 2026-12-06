@@ -91,5 +91,8 @@ No AWS Lambda, a versão editável chama-se $LATEST. Ao publicar uma versão, o 
 
 **Integração AWS SAM + AWS CodeDeploy***
 
-DeploymentPreferences: Propriedade no template SAM onde você define regras nativas como AllAtOnce,
+- DeploymentPreferences: Propriedade no template SAM onde você define regras nativas como AllAtOnce,
 Canary10Percent5Minutes, Canary10Percent30Minutes, Linear10PercentEvery1Minute, Linear10PercentEvery10Minutes, etc.
+
+- Alarms: Alarmes do CloudWatch monitoram taxas de erro ou latência durante o traffic shifting. Se dispararem,
+o CodeDeploy faz rollback imediato (100% do tráfego volta para a versão anterior).
