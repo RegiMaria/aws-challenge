@@ -89,3 +89,7 @@ No AWS Lambda, a versão editável chama-se $LATEST. Ao publicar uma versão, o 
                   └── 10% ──► 20% ──► ... ──► 100% Versão 2 (Incremento gradual por tempo)
 ```
 
+**Integração AWS SAM + AWS CodeDeploy***
+
+DeploymentPreferences: Propriedade no template SAM onde você define regras nativas como AllAtOnce,
+Canary10Percent5Minutes, Canary10Percent30Minutes, Linear10PercentEvery1Minute, Linear10PercentEvery10Minutes, etc.
