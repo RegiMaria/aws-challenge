@@ -70,3 +70,22 @@ Nunca insira credenciais ou strings de conexão diretamente no código (hardcodi
 > Dica de Performance (Knowledge Check): Para evitar buscar o parâmetro no Parameter Store a cada invocação,
 > carregue o valor fora do handler (armazenando-o em uma variável global). Assim, as invocações Warm reutilizam o
 > dado em memória sem latência extra.
+
+## 4. Estratégias de Deployment e Traffic Shifting
+
+No AWS Lambda, a versão editável chama-se $LATEST. Ao publicar uma versão, o Lambda cria um snapshot imutável
+(v1, v2, etc.). Um Alias (ex: PROD) é um ponteiro que direciona o tráfego entre versões.
+
+```
+1. ALL-AT-ONCE (Tudo de uma vez)
+     Alias PROD ─────────────────────────► 100% Versão 2 (Imediato)
+
+  2. CANARY (Canário)
+     Alias PROD ──┬── 90% ───────────────► Versão 1 (Estável)
+                  └── 10% (por X min) ───► Versão 2 (Nova) ──► Valida ──► 100% Versão 2
+
+  3. LINEAR (Linear)
+     Alias PROD ──┬── 90% ──► 80% ──► ... ──► 0%   Versão 1
+                  └── 10% ──► 20% ──► ... ──► 100% Versão 2 (Incremento gradual por tempo)
+```
+
