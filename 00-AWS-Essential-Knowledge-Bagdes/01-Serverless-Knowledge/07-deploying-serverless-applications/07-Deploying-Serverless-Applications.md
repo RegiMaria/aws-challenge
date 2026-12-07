@@ -101,3 +101,14 @@ o CodeDeploy faz rollback imediato (100% do tráfego volta para a versão anteri
 e depois da mudança de tráfego (Post-Traffic).
 
 ## 5. Automatizando o Pipeline de CI/CD & SAM Pipelines
+
+Um pipeline CI/CD automatiza as etapas de Source -> Build -> Test -> Production, idealmente isolando cada ambiente em contas AWS separadas.
+```
+┌─────────────┐     ┌──────────────────┐     ┌──────────────────┐     ┌───────────────────┐     ┌──────────────────┐
+ │ Git Repo    │ ──► │ AWS CodePipeline │ ──► │  AWS CodeBuild   │ ──► │  AWS CodeDeploy   │ ──► │  CloudFormation  │
+ │ (Push Code) │     │ (Orquestração)   │     │ (Test/Lint/Build)│     │ (Traffic Shifting)│     │ (Atualiza Stack) │
+ └─────────────┘     └──────────────────┘     └──────────────────┘     └───────────────────┘     └──────────────────┘
+```
+**AWS SAM Pipelines**
+Recurso do SAM CLI que gera automaticamente templates de CI/CD prontos para AWS CodePipeline,
+GitHub Actions, GitLab CI, Jenkins e Bitbucket, seguindo boas práticas multi-conta:
