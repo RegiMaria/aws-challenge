@@ -112,3 +112,10 @@ Um pipeline CI/CD automatiza as etapas de Source -> Build -> Test -> Production,
 **AWS SAM Pipelines**
 Recurso do SAM CLI que gera automaticamente templates de CI/CD prontos para AWS CodePipeline,
 GitHub Actions, GitLab CI, Jenkins e Bitbucket, seguindo boas práticas multi-conta:
+
+- sam pipeline bootstrap: Executado pelo administrador/operador para criar os recursos base na AWS
+(usuário IAM de deploy, permissões e buckets de artefatos para dev e prod).
+
+- sam pipeline init: Executado pelo desenvolvedor para gerar o arquivo de configuração do pipeline (ex: codepipeline.yaml).
+
+- sam pipeline init --bootstrap: Executa ambos os processos em um único fluxo guiado.
