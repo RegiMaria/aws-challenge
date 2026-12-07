@@ -96,3 +96,8 @@ Canary10Percent5Minutes, Canary10Percent30Minutes, Linear10PercentEvery1Minute, 
 
 - Alarms: Alarmes do CloudWatch monitoram taxas de erro ou latência durante o traffic shifting. Se dispararem,
 o CodeDeploy faz rollback imediato (100% do tráfego volta para a versão anterior).
+
+-Hooks (Pre-Traffic e Post-Traffic): Funções Lambda de validação executadas antes de liberar tráfego para a nova versão (Pre-Traffic)
+e depois da mudança de tráfego (Post-Traffic).
+
+## 5. Automatizando o Pipeline de CI/CD & SAM Pipelines
