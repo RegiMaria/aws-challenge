@@ -35,7 +35,7 @@ Editar funções diretamente no console da AWS serve apenas para experimentos in
 Para produção, utiliza-se Infraestrutura como Código (IaC) com o AWS Serverless Application Model (AWS SAM) — 
 um framework open-source que estende o AWS CloudFormation usando sintaxe simplificada (shorthand).
 ```
-┌───────────────────┐     ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────────┐
+ ┌───────────────────┐     ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────────┐
  │  1. Template SAM  │ ──► │ 2. Teste Local   │ ──► │ 3. Empacotar     │ ──► │ 4. Implantar         │
  │  (template.yaml)  │     │ (sam local ...)  │     │ (sam package)    │     │ (sam deploy)         │
  └───────────────────┘     └──────────────────┘     └────────┬─────────┘     └──────────┬───────────┘
@@ -46,8 +46,8 @@ um framework open-source que estende o AWS CloudFormation usando sintaxe simplif
 
 ```
 **Componentes Principais do AWS SAM:**
-1. SAM Template (template.yaml): Exige a diretiva Transform: AWS::Serverless-2016-10-31 no topo para expandir recursos
-como AWS::Serverless::Function, AWS::Serverless::Api e AWS::Serverless::SimpleTable. Se houver erro no deploy, o CloudFormation executa rollback automático
+1. SAM Template (template.yaml): Exige a diretiva Transform: AWS::Serverless-2016-10-31 no topo para
+expandir recursos como AWS::Serverless::Function, AWS::Serverless::Api e AWS::Serverless::SimpleTable. Se houver erro no deploy, o CloudFormation executa rollback automático
 
 2.SAM CLI: Permite emular o ambiente do Lambda localmente para executar testes unitários, depurar e invocar funções antes de subir para a nuvem.
 
