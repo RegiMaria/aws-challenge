@@ -102,7 +102,9 @@ e depois da mudança de tráfego (Post-Traffic).
 
 ## 5. Automatizando o Pipeline de CI/CD & SAM Pipelines
 
-Um pipeline CI/CD automatiza as etapas de Source -> Build -> Test -> Production, idealmente isolando cada ambiente em contas AWS separadas.
+Um pipeline CI/CD automatiza as etapas de `Source -> Build -> Test -> Production`,
+idealmente isolando cada ambiente em contas AWS separadas.
+
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌──────────────────┐     ┌───────────────────┐     ┌──────────────────┐
  │ Git Repo    │ ──► │ AWS CodePipeline │ ──► │  AWS CodeBuild   │ ──► │  AWS CodeDeploy   │ ──► │  CloudFormation  │
