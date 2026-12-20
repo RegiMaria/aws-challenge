@@ -55,3 +55,10 @@ Java, JavaScript, Java para Android, Objective-C/Swift (iOS) e Ruby.
 
 - Transformação e Validação de Dados: Valida a estrutura das requisições recebidas (payloads) e
 transforma dados de entrada e saída antes mesmo de chegarem ao backend.
+
+**Recursos de Controle de Acesso (Managing API Access)**
+
+- Baixa Latência e Throttling: Utiliza a rede global de Edge Locations do Amazon CloudFront para reduzir
+a latência e aplica throttling para proteger sistemas downstream contra picos de tráfego.
+
+**Autorização Flexível:**
