@@ -70,3 +70,10 @@ a latência e aplica throttling para proteger sistemas downstream contra picos d
 - OIDC / OAuth 2.0: Suporte nativo para tokens OAuth.
 
 - Lambda Authorizers: Funções Lambda customizadas para validar tokens ou regras complexas de autenticação.
+
+**API Keys e Planos de Uso (Usage Plans)**
+
+- Permite distribuir chaves de API para desenvolvedores terceiros e definir limites de taxa (throttling) e cotas de requisições por cliente.
+
+> ⚠️ Importante: API Keys não substituem mecanismos principais de autenticação/autorização — servem para rastrear uso e aplicar cotas.
+- 
