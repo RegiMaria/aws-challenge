@@ -62,3 +62,11 @@ transforma dados de entrada e saída antes mesmo de chegarem ao backend.
 a latência e aplica throttling para proteger sistemas downstream contra picos de tráfego.
 
 **Autorização Flexível:**
+
+- AWS IAM: Ideal para clientes internos da AWS com credenciais temporárias.
+
+- Amazon Cognito: Gerenciamento nativo de cadastro/login e federação de identidade.
+
+- OIDC / OAuth 2.0: Suporte nativo para tokens OAuth.
+
+- Lambda Authorizers: Funções Lambda customizadas para validar tokens ou regras complexas de autenticação.
